@@ -8,6 +8,9 @@ pico_sdk_init()
 
 add_executable(final)
 
+pico_enable_stdio_usb(final 1)
+pico_enable_stdio_uart(final 0)
+
 pico_generate_pio_header(final
     ${CMAKE_CURRENT_LIST_DIR}/SPIPIO.pio
 )

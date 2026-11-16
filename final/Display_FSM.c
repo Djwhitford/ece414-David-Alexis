@@ -28,6 +28,26 @@ static void calculateResult(){
 
 void setBreakbeamActivated(bool activated) {
     breakbeam = activated;
+    current_state = RUNNING_SCREEN;
+    if (!breakbeam) {
+        current_state = STOPPED_SCREEN;
+    }
+}
+
+/*initialize the breakbeam */
+void breakbeam_init(void)
+{
+    gpio_init(beamPin);
+    gpio_set_dir(beamPin, false); // Set as input
+    gpio_pull_up(beamPin); // Enable pull-up resistor
+}
+
+void testBreakbeam() {
+    if (gpio_get(beamPin) == 0) { // Breakbeam is activated (object detected)
+        setBreakbeamActivated(true);
+    } else { // Breakbeam is not activated
+        setBreakbeamActivated(false);
+    }
 }
 
 void display_FSM(int screen) {

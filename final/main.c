@@ -29,13 +29,22 @@ int main() {
     sleep_ms(500);
     uint32_t last_time = 0;
 
+    // Initialize breakbeam
+    breakbeam_init();
+   
+
     // Draw display screen
        
 
         while (true) {
+            // Report the current sensor level (assuming HIGH means activated).
+            testBreakbeam();
+
+            // Update display based on current state
             display_FSM(0);
+
         
-        }
+       }
         
     return 0;
 }
