@@ -12,6 +12,9 @@ void displayRunningScreen(void);
 void displayRunningTime(uint32_t elapsedTime);
 void displayStoppedScreen(void);
 void displayResultsScreen(void);
+void displayResultsTime(uint32_t elapsedTime);
+void displayStoppedTime(uint32_t elapsedTime);
+void calcSpeed(uint32_t elapsedTime, int setDistance);
 
 int getTouch(void); 
 

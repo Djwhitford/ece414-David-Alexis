@@ -46,22 +46,58 @@ void displayRunningTime(uint32_t elapsedTime) {
    tft_writeString(timeText);
 }//end of displayRunningScreen
 
+void displayStoppedTime(uint32_t elapsedTime) {
+   char timeText[16];
+   timer_format_time(elapsedTime, timeText, sizeof(timeText));
+   tft_setTextSize(5);
+   tft_setTextColor(ILI9340_WHITE);
+   tft_setCursor(40, 100);
+   tft_writeString(timeText);
+}//end of displayStoppedScreen
+
+void displayResultsTime(uint32_t elapsedTime) {
+   char timeText[16];
+   timer_format_time(elapsedTime, timeText, sizeof(timeText));
+   tft_setTextSize(5);
+   tft_setTextColor(ILI9340_WHITE);
+   tft_setCursor(40, 20);
+   tft_writeString(timeText);
+
+   calcSpeed(elapsedTime, 400); 
+
+}//end of displayResultsTime
+
+void calcSpeed(uint32_t elapsedTime, int setDistance) {
+    // Calculate speed in m/s
+    float speed = 0.0f;
+    if (elapsedTime > 0) {
+        speed = (float)setDistance / (elapsedTime / 1000.0f); // Convert ms to seconds
+    }
+
+    // Display speed on the results screen
+    char speedText[32];
+    char distanceText[32];
+    snprintf(speedText, sizeof(speedText), "Average Speed: %.2f m/s", (double)speed);
+    snprintf(distanceText, sizeof(distanceText), "Distance: %d m", setDistance);
+
+    tft_setTextSize(2);
+    tft_setTextColor(ILI9340_WHITE);
+    tft_setCursor(10, 100);
+    tft_writeString(speedText);
+    tft_setCursor(10, 140);
+    tft_writeString(distanceText);
+}
+
 void displayStoppedScreen(){ //needs stopped timer
    tft_fillScreen(ILI9340_RED); //Stopped screen background color
    tft_setTextSize(5);
    tft_setTextColor(ILI9340_WHITE);
-   tft_setCursor(40, 100); tft_writeString("00:00.10");
+   tft_setCursor(40, 100); 
+   
 }//end of displayStoppedScreen
 
 void displayResultsScreen(){ //needs stopped timer and calculations
    tft_fillScreen(ILI9340_RED); //Results screen background color
-   tft_setTextSize(5);
-   tft_setTextColor(ILI9340_WHITE);
-   tft_setCursor(40, 20); tft_writeString("00:00.10");
-
-   tft_setTextSize(2);
-   tft_setCursor(10, 100); tft_writeString("Average Speed: 00.00 m/s");
-   tft_setCursor(10, 140); tft_writeString("Distance: 00.00 m");
 }//end of displayResultsScreen
 
 int getTouch() {

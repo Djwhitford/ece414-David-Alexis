@@ -32,13 +32,13 @@ int main() {
     // Initialize breakbeam
     breakbeam_init();
    
+    int setDistance = 400; // Set the distance for speed calculation (in meters)
 
     // Draw display screen
        
 
         while (true) {
             // Report the current sensor level (assuming HIGH means activated).
-            testBreakbeam();
 
             // Update display based on current state
             display_FSM(0);

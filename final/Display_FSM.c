@@ -42,13 +42,6 @@ void breakbeam_init(void)
     gpio_pull_up(beamPin); // Enable pull-up resistor
 }
 
-void testBreakbeam() {
-    if (gpio_get(beamPin) == 0) { // Breakbeam is activated (object detected)
-        setBreakbeamActivated(true);
-    } else { // Breakbeam is not activated
-        setBreakbeamActivated(false);
-    }
-}
 
 void display_FSM(int screen) {
     switch(current_state) {
@@ -60,8 +53,9 @@ void display_FSM(int screen) {
                 displayStartingScreen();
                 last_displayed_state = STARTING_SCREEN;
             }
-            sleep_ms(5000); // Wait for 5 seconds before transitioning to the running screen
-            current_state = RUNNING_SCREEN;
+            if(gpio_get(beamPin) == 0) { // Wait for 5 seconds before transitioning to the running screen
+                current_state = RUNNING_SCREEN;
+            }
             break;
         case RUNNING_SCREEN:
             if (last_displayed_state != RUNNING_SCREEN) {
@@ -71,9 +65,9 @@ void display_FSM(int screen) {
                 last_displayed_state = RUNNING_SCREEN;
             }
             elapsed_time = timer_elapsed_ms(start_time, timer_read());
-            if (elapsed_time >= 10000) {
-                elapsed_time = 10000;
+            if (gpio_get(beamPin) == 0) { // If the breakbeam is no longer activated, transition to the stopped screen
                 current_state = STOPPED_SCREEN;
+                elapsed_time = timer_elapsed_ms(start_time, timer_read());
             }
             displayRunningTime(elapsed_time);
 
@@ -81,6 +75,7 @@ void display_FSM(int screen) {
         case STOPPED_SCREEN:
             if (last_displayed_state != STOPPED_SCREEN) {
                 displayStoppedScreen();
+                displayStoppedTime(elapsed_time);
                 last_displayed_state = STOPPED_SCREEN;
             }
             if (get_ts_lcd(NULL, NULL)) { // Check if the touchscreen is pressed
@@ -92,6 +87,7 @@ void display_FSM(int screen) {
         case RESULTS_SCREEN:
             if (last_displayed_state != RESULTS_SCREEN) {
                 displayResultsScreen();
+                displayResultsTime(elapsed_time);
                 last_displayed_state = RESULTS_SCREEN;
             }
             if(get_ts_lcd(NULL, NULL)){
