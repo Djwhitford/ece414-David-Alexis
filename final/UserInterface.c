@@ -71,7 +71,7 @@ void calcSpeed(uint32_t elapsedTime, int setDistance) {
     // Calculate speed in m/s
     float speed = 0.0f;
     if (elapsedTime > 0) {
-        speed = (float)setDistance / (elapsedTime / 1000.0f); // Convert ms to seconds
+        speed = (float)400 / (elapsedTime / 1000.0f); // Convert ms to seconds
     }
 
     // Display speed on the results screen
