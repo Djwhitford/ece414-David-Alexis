@@ -18,7 +18,6 @@
 #include "timer.h"
 
 
-// Task periods in microseconds
 #define SENSOR_PERIOD_US  1000
 #define TIMING_PERIOD_US  10000
 #define DISPLAY_PERIOD_US 50000
@@ -35,33 +34,24 @@ int main(void)
     tft_begin();
     tft_setRotation(3);
 
-
-    // Initialize touchscreen
     ts_lcd_init();
 
-    // Allow hardware to initialize
     sleep_ms(500);
 
-
-    // Initialize scheduler tasks
     sensor_init();
     timing_init();
     display_init();
 
 
-    // Set initial scheduler timestamps
     uint32_t sensor_last = time_us_32();
     uint32_t timing_last = time_us_32();
     uint32_t display_last = time_us_32();
 
 
-    // Main cooperative scheduler
     while (true)
     {
         uint32_t current_time = time_us_32();
 
-
-        // Task 1: Read breakbeam sensor every 1 ms
         if ((uint32_t)(current_time - sensor_last) >= SENSOR_PERIOD_US)
         {
             sensor_last += SENSOR_PERIOD_US;
@@ -69,7 +59,6 @@ int main(void)
         }
 
 
-        // Task 2: Update timing system every 10 ms
         if ((uint32_t)(current_time - timing_last) >= TIMING_PERIOD_US)
         {
             timing_last += TIMING_PERIOD_US;
@@ -77,7 +66,6 @@ int main(void)
         }
 
 
-        // Task 3: Update display every 50 ms
         if ((uint32_t)(current_time - display_last) >= DISPLAY_PERIOD_US)
         {
             display_last += DISPLAY_PERIOD_US;
